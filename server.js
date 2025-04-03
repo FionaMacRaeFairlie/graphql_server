@@ -21,6 +21,7 @@ const blogs = [];
 const typeDefs = `
     type Blog {
         id: ID!
+        title:String!
         content: String!
         author: String!
     }
@@ -30,7 +31,7 @@ const typeDefs = `
     }
 
     type Mutation {
-        addNewBlog(content: String!, author: String!): Blog!
+        addNewBlog(title: String!,content: String!, author: String!): Blog!
     }
 
     type Subscription {
@@ -48,9 +49,10 @@ const publishNewBlogAdded = (content, author, id) => {
 
 const resolvers = {
   Mutation: {
-    addNewBlog(_, { content, author }) {
+    addNewBlog(_, { title,content, author }) {
       const blog = {
         id: blogs.length + 1,
+        title,
         content,
         author,
       };
