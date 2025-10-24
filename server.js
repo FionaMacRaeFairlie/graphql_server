@@ -41,9 +41,9 @@ const typeDefs = `
 
 const pubSub = new PubSub();
 
-const publishNewBlogAdded = (content, author, id) => {
+const publishNewBlogAdded = (content,title, author, id) => {
   pubSub.publish(blogs_update, {
-    newBlog: { content, author, id },
+    newBlog: { content,title, author, id },
   });
 };
 
@@ -57,7 +57,7 @@ const resolvers = {
         author,
       };
       blogs.push(blog);
-      publishNewBlogAdded(content, author, blog.id);
+      publishNewBlogAdded(content,title, author, blog.id);
       return blog;
     },
   },
